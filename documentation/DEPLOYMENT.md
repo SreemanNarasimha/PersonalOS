@@ -47,7 +47,8 @@ Notes:
 | Variable | Value |
 |---|---|
 | `SPRING_PROFILES_ACTIVE` | `prod` (Secure cookies, forwarded headers) |
-| `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | from the Railway PostgreSQL service (JDBC URL form, `jdbc:postgresql://host:port/db`) |
+| `DB_HOST`, `DB_USER`, `DB_PASSWORD` (and optional `DB_PORT`=5432, `DB_NAME`=portfolio) | Azure PostgreSQL flexible server, read by the `prod` profile (TLS is forced with `sslmode=require`). `DB_PASSWORD` must be a secret |
+| `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | alternative for other hosts such as Railway (JDBC URL form, `jdbc:postgresql://host:port/db`); overrides the `DB_*` settings |
 | `ADMIN_EMAIL`, `ADMIN_INITIAL_PASSWORD` | the first admin; used only when no admin exists. Change it from Settings afterwards |
 | `FRONTEND_URL` | the Vercel URL, e.g. `https://your-domain.com` |
 | `CORS_ALLOWED_ORIGINS` | same origin as `FRONTEND_URL` |

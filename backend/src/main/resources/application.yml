@@ -106,6 +106,17 @@ spring:
   config:
     activate:
       on-profile: prod
+  # Azure Database for PostgreSQL flexible server. Nothing is hard-coded: the host, user and password come from
+  # environment variables, and the app refuses to start in this profile if DB_HOST, DB_USER or DB_PASSWORD is missing.
+  # Setting SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD instead (Railway, other hosts) still overrides these.
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:portfolio}?sslmode=require   # Azure only accepts TLS
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10        # the small Burstable tier allows only a few dozen connections in total
+      max-lifetime: 600000         # recycle connections before Azure's gateway drops idle ones
+      connection-timeout: 30000
 server:
   forward-headers-strategy: framework   # Railway / Vercel proxies set X-Forwarded-*
   servlet:
