@@ -1,0 +1,17 @@
+meta {
+  name: Publish education
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/education/{{educationId}}/publish
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

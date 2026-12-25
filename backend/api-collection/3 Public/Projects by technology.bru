@@ -1,0 +1,17 @@
+meta {
+  name: Projects by technology
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/public/projects?technology=java
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

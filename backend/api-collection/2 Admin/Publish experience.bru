@@ -1,0 +1,17 @@
+meta {
+  name: Publish experience
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/experience/{{experienceId}}/publish
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

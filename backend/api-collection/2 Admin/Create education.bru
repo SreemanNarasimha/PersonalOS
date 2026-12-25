@@ -1,0 +1,35 @@
+meta {
+  name: Create education
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/admin/education
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "institution": "Audisankara Institute of Technology",
+    "degree": "B.Tech",
+    "fieldOfStudy": "Electronics and Communication Engineering",
+    "startYear": 2022,
+    "endYear": 2026,
+    "grade": null,
+    "description": null,
+    "location": null,
+    "logoMediaId": null
+  }
+}
+
+script:post-response {
+  bru.setVar("educationId", res.getBody().id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

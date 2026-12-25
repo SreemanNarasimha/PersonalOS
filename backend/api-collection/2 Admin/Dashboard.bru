@@ -1,0 +1,17 @@
+meta {
+  name: Dashboard
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/admin/dashboard
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

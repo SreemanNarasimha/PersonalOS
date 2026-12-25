@@ -1,0 +1,17 @@
+meta {
+  name: Delete education
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/admin/education/{{educationId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

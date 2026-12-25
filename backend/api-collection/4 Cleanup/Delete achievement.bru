@@ -1,0 +1,17 @@
+meta {
+  name: Delete achievement
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/admin/achievements/{{achievementId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

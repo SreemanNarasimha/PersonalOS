@@ -1,0 +1,39 @@
+meta {
+  name: Create achievement
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{baseUrl}}/api/admin/achievements
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "PLACEHOLDER achievement",
+    "type": "CERTIFICATION",
+    "issuer": "PLACEHOLDER issuer",
+    "issuedOn": "2026-01-01",
+    "expiresOn": null,
+    "credentialId": null,
+    "credentialUrl": null,
+    "description": null,
+    "certificateMediaId": null
+  }
+}
+
+script:post-response {
+  bru.setVar("achievementId", res.getBody().id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Stays a DRAFT in this collection: no real achievements are confirmed yet.
+}

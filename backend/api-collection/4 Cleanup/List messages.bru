@@ -1,0 +1,25 @@
+meta {
+  name: List messages
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/admin/messages?state=UNREAD&page=0&size=20
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const mine = (res.getBody().items || []).find((m) => m.email === "tester@example.com");
+  if (mine) bru.setVar("messageId", mine.id);
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("the collection's message is listed", function () {
+    expect(bru.getVar("messageId")).to.not.equal(undefined);
+  });
+}

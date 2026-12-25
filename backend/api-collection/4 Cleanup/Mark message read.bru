@@ -1,0 +1,24 @@
+meta {
+  name: Mark message read
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/messages/{{messageId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  { "state": "READ" }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("state is READ", function () {
+    expect(res.getBody().state).to.equal("READ");
+  });
+}

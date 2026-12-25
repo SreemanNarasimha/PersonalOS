@@ -1,0 +1,114 @@
+spring:
+  application:
+    name: sreemanos-backend
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # Flyway owns the schema
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 50   # avoids N+1 on lazy collections in list endpoints
+  flyway:
+    enabled: true
+  session:
+    jdbc:
+      initialize-schema: never    # created by Flyway V2
+      cleanup-cron: "0 */30 * * * *"
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  jackson:
+    default-property-inclusion: always   # absent optional values are null, never omitted (API_CONTRACT §1)
+  mail:                                  # SMTP for contact notifications; no host = no email (messages are still stored)
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+
+server:
+  tomcat:
+    max-swallow-size: 20MB
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: SESSION
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+  health:
+    mail:
+      enabled: false   # an unreachable SMTP server must not mark the API as down
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  revalidate-secret: ${REVALIDATE_SECRET:}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    initial-password: ${ADMIN_INITIAL_PASSWORD:}
+    display-name: ${ADMIN_DISPLAY_NAME:Admin}
+  login:
+    max-attempts: 5
+    window: 15m
+  contact:
+    notify-to: ${CONTACT_NOTIFY_TO:}
+    mail-from: ${MAIL_FROM:}
+    ip-salt: ${CONTACT_IP_SALT:}
+    max-per-window: 3
+    window: 1h
+  storage:
+    local-dir: ${UPLOAD_DIR:./.local/uploads}
+    cloudinary-cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+    cloudinary-api-key: ${CLOUDINARY_API_KEY:}
+    cloudinary-api-secret: ${CLOUDINARY_API_SECRET:}
+  github:
+    username: ${GITHUB_USERNAME:}
+    token: ${GITHUB_TOKEN:}
+    api-url: ${GITHUB_API_URL:https://api.github.com}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+  ai:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ANTHROPIC_MODEL:claude-sonnet-5-6}
+    api-url: ${ANTHROPIC_API_URL:https://api.anthropic.com}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  forward-headers-strategy: framework   # Railway / Vercel proxies set X-Forwarded-*
+  servlet:
+    session:
+      cookie:
+        secure: true

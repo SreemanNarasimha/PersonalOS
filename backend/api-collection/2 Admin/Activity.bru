@@ -1,0 +1,17 @@
+meta {
+  name: Activity
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/api/admin/activity?page=0&size=20
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

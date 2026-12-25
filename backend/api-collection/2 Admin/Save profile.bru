@@ -1,0 +1,35 @@
+meta {
+  name: Save profile
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/api/admin/profile
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "fullName": "Sreeman Narasimha",
+    "headline": "PLACEHOLDER headline",
+    "shortBio": "PLACEHOLDER short bio",
+    "aboutMarkdown": "PLACEHOLDER about text",
+    "location": null,
+    "publicEmail": null,
+    "photoMediaId": null,
+    "socialLinks": [
+      { "platform": "GITHUB", "url": "https://github.com/PLACEHOLDER", "label": "GitHub" }
+    ],
+    "openToWork": true,
+    "seoTitle": null,
+    "seoDescription": null
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

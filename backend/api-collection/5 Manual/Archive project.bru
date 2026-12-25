@@ -1,0 +1,17 @@
+meta {
+  name: Archive project
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}/archive
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

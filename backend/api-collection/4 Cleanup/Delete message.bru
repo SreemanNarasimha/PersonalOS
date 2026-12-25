@@ -1,0 +1,17 @@
+meta {
+  name: Delete message
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/admin/messages/{{messageId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

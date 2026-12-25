@@ -1,0 +1,17 @@
+meta {
+  name: Publish project
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}/publish
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

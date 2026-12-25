@@ -1,0 +1,17 @@
+meta {
+  name: Delete project
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

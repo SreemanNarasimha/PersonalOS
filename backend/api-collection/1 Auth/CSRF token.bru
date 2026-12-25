@@ -1,0 +1,21 @@
+meta {
+  name: CSRF token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/auth/csrf
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
+
+docs {
+  Issues the XSRF-TOKEN cookie. Call before any POST/PUT/PATCH/DELETE.
+}

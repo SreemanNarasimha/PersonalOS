@@ -1,0 +1,17 @@
+meta {
+  name: Search projects
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/admin/projects?status=PUBLISHED&q=lum&page=0&size=20&sort=updatedAt,desc
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

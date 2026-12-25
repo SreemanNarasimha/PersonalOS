@@ -1,0 +1,27 @@
+meta {
+  name: Replace project screenshots
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}/images
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "images": [ { "mediaId": 1, "caption": "PLACEHOLDER caption" } ]
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Needs existing media ids; uploads arrive with the media module (Phase 6).
+}

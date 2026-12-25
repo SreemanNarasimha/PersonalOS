@@ -1,0 +1,26 @@
+meta {
+  name: Send contact message
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/public/contact
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Bruno Tester", "email": "tester@example.com", "subject": "API collection check", "message": "Test message sent by the Bruno collection.", "website": "" }
+}
+
+docs {
+  No CSRF or session needed. Limited to 3 attempts per hour per client IP, so a fourth run within the hour returns 429 with Retry-After.
+  A non-empty `website` (honeypot) also returns 202 but nothing is stored.
+}
+
+tests {
+  test("status is 202", function () {
+    expect(res.getStatus()).to.equal(202);
+  });
+}

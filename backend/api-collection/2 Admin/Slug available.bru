@@ -1,0 +1,17 @@
+meta {
+  name: Slug available
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/admin/projects/slug-available?slug=lumora&excludeId={{projectId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

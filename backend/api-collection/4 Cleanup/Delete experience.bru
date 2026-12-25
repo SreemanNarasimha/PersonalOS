@@ -1,0 +1,17 @@
+meta {
+  name: Delete experience
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/admin/experience/{{experienceId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

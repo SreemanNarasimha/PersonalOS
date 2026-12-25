@@ -1,0 +1,21 @@
+meta {
+  name: Reorder projects
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/admin/projects/order
+  body: json
+  auth: none
+}
+
+body:json {
+  { "ids": [{{projectId}}] }
+}
+
+tests {
+  test("status is 204", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

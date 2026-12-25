@@ -1,0 +1,25 @@
+meta {
+  name: Create skill
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/admin/skills
+  body: json
+  auth: none
+}
+
+body:json {
+  { "name": "Java", "category": "LANGUAGE", "proficiency": null, "iconMediaId": null, "iconKey": "java", "visible": true }
+}
+
+script:post-response {
+  bru.setVar("skillId", res.getBody().id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

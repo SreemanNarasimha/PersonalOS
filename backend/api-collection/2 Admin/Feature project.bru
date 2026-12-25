@@ -1,0 +1,21 @@
+meta {
+  name: Feature project
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}/featured
+  body: json
+  auth: none
+}
+
+body:json {
+  { "featured": true }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

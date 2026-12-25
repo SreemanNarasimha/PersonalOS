@@ -1,0 +1,17 @@
+meta {
+  name: List achievements
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/api/admin/achievements?status=DRAFT
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

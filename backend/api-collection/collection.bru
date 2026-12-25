@@ -1,0 +1,25 @@
+headers {
+  X-XSRF-TOKEN: {{xsrf}}
+}
+
+script:post-response {
+  const raw = res.getHeader("set-cookie");
+  const cookies = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+  for (const c of cookies) {
+    const m = /^XSRF-TOKEN=([^;]*)/.exec(c);
+    if (m) bru.setVar("xsrf", m[1]);
+  }
+}
+
+docs {
+  # SreemanOS API
+
+  Run the backend first (`.\mvnw.cmd spring-boot:test-run` in `backend/`), pick the **local** environment
+  and set the secret `adminPassword`. Then run the folders in order: 1 Auth â†’ 2 Admin â†’ 3 Public â†’ 4 Cleanup.
+
+  CSRF: `1 Auth/CSRF token` stores the token from the `XSRF-TOKEN` cookie in `{{xsrf}}`; the collection
+  sends it as `X-XSRF-TOKEN` on every request and refreshes it whenever the server rotates it (after login).
+  The `SESSION` cookie is kept by Bruno's cookie jar.
+
+  Content created here is placeholder data. Do not publish it to a real database.
+}

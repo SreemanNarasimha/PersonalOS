@@ -1,0 +1,41 @@
+meta {
+  name: Create experience
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/admin/experience
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "company": "KodNest Technologies",
+    "roleTitle": "Software Development Intern",
+    "employmentType": "INTERNSHIP",
+    "location": null,
+    "workMode": null,
+    "startDate": "2026-01-01",
+    "endDate": null,
+    "descriptionMarkdown": "- PLACEHOLDER bullet",
+    "companyUrl": null,
+    "logoMediaId": null,
+    "technologies": ["Java"]
+  }
+}
+
+script:post-response {
+  bru.setVar("experienceId", res.getBody().id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  startDate is a PLACEHOLDER: the real internship dates are still an open question.
+}

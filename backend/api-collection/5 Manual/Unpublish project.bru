@@ -1,0 +1,17 @@
+meta {
+  name: Unpublish project
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}/unpublish
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

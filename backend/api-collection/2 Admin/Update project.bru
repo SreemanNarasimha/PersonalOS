@@ -1,0 +1,31 @@
+meta {
+  name: Update project
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/admin/projects/{{projectId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Lumora",
+    "summary": "E-commerce application. PLACEHOLDER summary (edited)",
+    "category": "FULL_STACK",
+    "technologies": ["Java", "Spring Boot", "React"],
+    "confirmSlugChange": false
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Changing the slug of a PUBLISHED project returns 409 unless confirmSlugChange is true.
+}

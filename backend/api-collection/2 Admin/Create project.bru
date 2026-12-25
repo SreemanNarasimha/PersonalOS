@@ -1,0 +1,43 @@
+meta {
+  name: Create project
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/admin/projects
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Lumora",
+    "summary": "E-commerce application. PLACEHOLDER summary",
+    "bodyMarkdown": "PLACEHOLDER details",
+    "category": "FULL_STACK",
+    "role": null,
+    "githubUrl": null,
+    "liveUrl": null,
+    "thumbnailMediaId": null,
+    "technologies": ["Java", "Spring Boot"],
+    "startedOn": null,
+    "completedOn": null,
+    "seoTitle": null,
+    "seoDescription": null
+  }
+}
+
+script:post-response {
+  bru.setVar("projectId", res.getBody().id); bru.setVar("projectSlug", res.getBody().slug);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Always created as DRAFT. The slug is generated from the title when omitted.
+}
